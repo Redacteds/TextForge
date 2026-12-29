@@ -1,231 +1,181 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10131b">
-  <meta name="description" content="Free online text to PDF converter.">
-  <title>TextForge — Text to PDF</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-  <script defer src="script.js"></script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">T</span>
-      <span>TextForge</span>
-    </a>
-    <span class="top-note">Simple text to PDF</span>
-  </header>
-  <main class="container">
-    <section class="intro">
-      <p class="eyebrow">YOUR WORDS, BEAUTIFULLY FORMATTED</p>
-      <h1>Text to PDF.<br><span>Made simple.</span></h1>
-      <p>Write, format, preview, and export. No account. No watermark.</p>
-    </section>
-<section class="workspace">
-  <div class="editor-panel">
-    <div class="panel-heading">
-      <div>
-        <p class="eyebrow">EDITOR</p>
-        <h2>Your document</h2>
-      </div>
-      <button id="clearButton" class="text-button" type="button">Clear text</button>
-    </div>
-    <label for="documentTitle">Document title</label>
-    <input id="documentTitle" type="text" maxlength="100" placeholder="Untitled document">
-    <label for="textInput">Text content</label>
-    <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
-    <div class="editor-footer">
-      <span id="wordCount">0 words</span>
-      <span id="charCount">0 characters</span>
-    </div>
-    <div class="settings">
-      <h3>PDF Settings</h3>
-      <div class="settings-grid">
-        <div>
-          <label for="pageSize">Page size</label>
-          <select id="pageSize">
-            <option value="a4">A4</option>
-            <option value="letter">US Letter</option>
-          </select>
-        </div>
-        <div>
-          <label for="fontFamily">Font</label>
-          <select id="fontFamily">
-            <option value="helvetica">Helvetica</option>
-            <option value="times">Times</option>
-            <option value="courier">Courier</option>
-          </select>
-        </div>
-        <div>
-          <label for="fontSize">Font size</label>
-          <select id="fontSize">
-            <option value="10">10 pt</option>
-            <option value="11" selected>11 pt</option>
-            <option value="12">12 pt</option>
-            <option value="14">14 pt</option>
-            <option value="16">16 pt</option>
-          </select>
-        </div>
-        <div>
-          <label for="marginSize">Margins</label>
-          <select id="marginSize">
-            <option value="12">Narrow</option>
-            <option value="20" selected>Normal</option>
-            <option value="28">Wide</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <button id="downloadButton" class="download-button" type="button">
-      Download PDF ↗
-    </button>
-    <p id="statusMessage" class="status-message" role="status">
-      Your document stays in this browser.
-    </p>
-  </div>
-  <aside class="preview-panel">
-    <div class="preview-heading">
-      <div>
-        <p class="eyebrow">LIVE PREVIEW</p>
-        <h2>Document preview</h2>
-      </div>
-      <span class="preview-badge">PREVIEW</span>
-    </div>
-    <div class="paper-stage">
-      <article class="paper">
-        <h3 id="previewTitle">Untitled document</h3>
-        <div id="previewText" class="preview-text">
-          Your text will appear here as you type.
-        </div>
-      </article>
-    </div>
-    <p class="preview-note">
-      This is an approximate preview. Your downloaded PDF uses the selected settings.
-    </p>
-  </aside>
-</section>
-<footer>
-  <span>TextForge</span>
-  <span>Free to use · No watermark</span>
-</footer>
-  </main>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10131b">
-  <meta name="description" content="Free online text to PDF converter.">
-  <title>TextForge — Text to PDF</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-  <script defer src="script.js"></script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">T</span>
-      <span>TextForge</span>
-    </a>
-    <span class="top-note">Simple text to PDF</span>
-  </header>
-  <main class="container">
-    <section class="intro">
-      <p class="eyebrow">YOUR WORDS, BEAUTIFULLY FORMATTED</p>
-      <h1>Text to PDF.<br><span>Made simple.</span></h1>
-      <p>Write, format, preview, and export. No account. No watermark.</p>
-    </section>
-<section class="workspace">
-  <div class="editor-panel">
-    <div class="panel-heading">
-      <div>
-        <p class="eyebrow">EDITOR</p>
-        <h2>Your document</h2>
-      </div>
-      <button id="clearButton" class="text-button" type="button">Clear text</button>
-    </div>
-    <label for="documentTitle">Document title</label>
-    <input id="documentTitle" type="text" maxlength="100" placeholder="Untitled document">
-    <label for="textInput">Text content</label>
-    <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
-    <div class="editor-footer">
-      <span id="wordCount">0 words</span>
-      <span id="charCount">0 characters</span>
-    </div>
-    <div class="settings">
-      <h3>PDF Settings</h3>
-      <div class="settings-grid">
-        <div>
-          <label for="pageSize">Page size</label>
-          <select id="pageSize">
-            <option value="a4">A4</option>
-            <option value="letter">US Letter</option>
-          </select>
-        </div>
-        <div>
-          <label for="fontFamily">Font</label>
-          <select id="fontFamily">
-            <option value="helvetica">Helvetica</option>
-            <option value="times">Times</option>
-            <option value="courier">Courier</option>
-          </select>
-        </div>
-        <div>
-          <label for="fontSize">Font size</label>
-          <select id="fontSize">
-            <option value="10">10 pt</option>
-            <option value="11" selected>11 pt</option>
-            <option value="12">12 pt</option>
-            <option value="14">14 pt</option>
-            <option value="16">16 pt</option>
-          </select>
-        </div>
-        <div>
-          <label for="marginSize">Margins</label>
-          <select id="marginSize">
-            <option value="12">Narrow</option>
-            <option value="20" selected>Normal</option>
-            <option value="28">Wide</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <button id="downloadButton" class="download-button" type="button">
-      Download PDF ↗
-    </button>
-    <p id="statusMessage" class="status-message" role="status">
-      Your document stays in this browser.
-    </p>
-  </div>
-  <aside class="preview-panel">
-    <div class="preview-heading">
-      <div>
-        <p class="eyebrow">LIVE PREVIEW</p>
-        <h2>Document preview</h2>
-      </div>
-      <span class="preview-badge">PREVIEW</span>
-    </div>
-    <div class="paper-stage">
-      <article class="paper">
-        <h3 id="previewTitle">Untitled document</h3>
-        <div id="previewText" class="preview-text">
-          Your text will appear here as you type.
-        </div>
-      </article>
-    </div>
-    <p class="preview-note">
-      This is an approximate preview. Your downloaded PDF uses the selected settings.
-    </p>
-  </aside>
-</section>
-<footer>
-  <span>TextForge</span>
-  <span>Free to use · No watermark</span>
-</footer>
-  </main>
-</body>
-</html>
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>TextForge</title>
+<meta name="claude:search" content="A free text to PDF converter. Type or paste text, choose a size, and download a PDF, TXT or HTML file. No sign in.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* a writing desk: sticky tool bar, one A4 sheet you type on, plain policy text below */
+:root{--desk:#dde3e6;--bar:#fff;--ink:#18232d;--soft:#51606d;--line:#c3ccd3;--blue:#1d4fb8;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#14191e;--bar:#1e262d;--ink:#e8edf1;--soft:#a3b0bb;--line:#38444e;--blue:#8fb2ff;--on:#0d1b36;color-scheme:dark}}
+:root[data-theme=dark]{--desk:#14191e;--bar:#1e262d;--ink:#e8edf1;--soft:#a3b0bb;--line:#38444e;--blue:#8fb2ff;--on:#0d1b36;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--desk);color:var(--ink);font:16px/1.55 "Source Sans 3",Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{background:var(--bar);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:14px}
+h1{font-size:24px;line-height:1.2;margin:0}
+header p{margin:0;color:var(--soft)}
+nav{display:flex;gap:16px}
+a{color:var(--blue)}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bar);border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+input,select,button{font:inherit;color:var(--ink);background:var(--bar);border:1px solid var(--line);border-radius:6px;height:40px;padding:0 12px}
+#name{width:170px}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--blue)}
+#pdf{background:var(--blue);border-color:var(--blue);color:var(--on);margin-left:auto}
+button:disabled{opacity:.6}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sheet{container-type:inline-size;background:#fff;margin-top:24px;box-shadow:0 1px 2px #0003,0 12px 32px #0002}
+textarea{display:block;width:100%;aspect-ratio:595/842;min-height:360px;padding:9.4cqw;border:0;resize:vertical;background:#fff;color:#111;caret-color:#1d4fb8;font:max(16px,calc(var(--s,12)*100cqw/595))/1.45 Arial,sans-serif}
+textarea::placeholder{color:#6b7680}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.under button{height:32px}
+#msg{min-height:1.6em;margin:8px 0;font-weight:600}
+h2{font-size:20px;margin:40px 0 8px;scroll-margin-top:130px}
+li{margin-bottom:4px}
+footer{margin-block:40px 24px;border-top:1px solid var(--line);padding-top:12px;color:var(--soft);font-size:14px}
+</style>
+<header><div class="wrap"><div><h1>TextForge</h1><p>Write a letter, application or notes and save it as a PDF. Free, no sign in.</p></div>
+<nav><a href="#how">How to use</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav></div></header>
+<div class="tools"><div class="wrap">
+<input id="name" value="my-document" maxlength="60" aria-label="File name" title="File name">
+<select id="size" aria-label="Text size" title="Text size"><option value="10">10 pt</option><option value="12" selected>12 pt</option><option value="14">14 pt</option><option value="18">18 pt</option></select>
+<button id="pdf">Download PDF</button><button id="txt">Save .txt</button><button id="html">Save .html</button>
+</div></div>
+<main class="wrap">
+<div class="sheet"><textarea id="text" aria-label="Your text" placeholder="Start typing or paste your text here."></textarea></div>
+<div class="under"><span id="count">0 words, 0 characters</span><button id="clear">Clear text</button></div>
+<p id="msg" role="status"></p>
+<h2 id="how">How to use</h2>
+<ol><li>Type or paste your text.</li><li>Pick a file name and text size.</li><li>Press Download PDF. The paper size is A4.</li></ol>
+<p>Note: English and most Western European text stays selectable in the PDF. Other scripts, such as Hindi or emoji, are saved as page images, so you cannot select or search that text.</p>
+<h2 id="privacy">Privacy Policy</h2>
+<p>Last updated 29 December 2026.</p>
+<ul>
+<li>Your files are made inside your browser. This page does not send your text to a server.</li>
+<li>A draft is saved in your browser's local storage so a refresh does not lose it. Press Clear text to delete it. On a shared computer, always press Clear text.</li>
+<li>There are no accounts, ads or analytics in this page's code.</li>
+<li>The PDF library loads from cdnjs (Cloudflare) and the font from Google Fonts. Those services and whoever hosts this page may log technical data such as your IP address under their own policies.</li>
+</ul>
+<h2 id="terms">Terms of Service</h2>
+<ul>
+<li>You can use this tool for free, for personal or work use.</li>
+<li>You own your text and are responsible for it. Do not use the tool to make forged or unlawful documents.</li>
+<li>The tool is provided as is, with no warranty. Check your file before you submit it, and keep your own copy of important text.</li>
+<li>To the extent the law allows, the maker is not liable for lost data or other loss from using it.</li>
+</ul>
+<footer>TextForge. A small tool made with plain HTML, CSS and JavaScript.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const dl = window.claude ? window.claude.use('downloads') : null;
+const say = m => $('msg').textContent = m;
+function update() {
+  const t = $('text').value, w = t.trim() ? t.trim().split(/\s+/).length : 0;
+  $('count').textContent = w + ' words, ' + t.length + ' characters';
+  try { localStorage.setItem('draft', t); } catch (e) {}
+}
+try { $('text').value = localStorage.getItem('draft') || ''; } catch (e) {}
+update();
+$('text').oninput = update;
+$('size').onchange = () => $('text').style.setProperty('--s', $('size').value);
+$('size').onchange();
+
+async function save(blob, ext) {
+  const filename = ($('name').value.replace(/[\\/:*?"<>|]/g, '').trim() || 'my-document') + '.' + ext;
+  try {
+    if (window.claude) {
+      const d = await dl;
+      if (!d) return say('Downloads are not available in this view. Open the saved HTML file of this tool instead.');
+      await d.save({ filename, data: blob });
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    }
+    say('Download started: ' + filename);
+  } catch (e) { say('The file was not saved. Please try again.'); }
+}
+
+function wrap(line, fits) {
+  const out = []; let cur = '';
+  const chars = s => window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(s), x => x.segment) : Array.from(s);
+  for (const word of line.split(/(\s+)/)) {
+    if (fits(cur + word)) { cur += word; continue; }
+    if (cur.trim()) { out.push(cur); cur = ''; if (!word.trim()) continue; }
+    for (const c of chars(word)) {
+      if (cur && !fits(cur + c)) { out.push(cur); cur = ''; }
+      cur += c;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function makePdf(text, size) {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', compress: true });
+  const W = 595, H = 842, M = 56, step = size * 1.45;
+  const simple = text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...');
+  const latin = /^[\n\x20-\x7E\xA0-\xFF]*$/.test(simple);
+  const canvas = document.createElement('canvas');
+  canvas.width = W * 2; canvas.height = H * 2;
+  const ctx = canvas.getContext('2d');
+  const setup = () => {
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#000'; ctx.font = size + 'px Arial, sans-serif';
+  };
+  setup(); doc.setFontSize(size);
+  const fits = s => (latin ? doc.getTextWidth(s) : ctx.measureText(s).width) <= W - 2 * M;
+  const lines = (latin ? simple : text).split('\n').flatMap(l => wrap(l, fits));
+  const per = Math.floor((H - 2 * M) / step);
+  for (let i = 0; i < lines.length; i += per) {
+    if (i) doc.addPage();
+    if (!latin) setup();
+    lines.slice(i, i + per).forEach((l, n) => {
+      const y = M + size + n * step;
+      if (latin) doc.text(l, M, y);
+      else {
+        const rtl = /^[^A-Za-z]*[\u0590-\u08FF]/.test(l);
+        ctx.direction = rtl ? 'rtl' : 'ltr';
+        ctx.textAlign = rtl ? 'right' : 'left';
+        ctx.fillText(l, rtl ? W - M : M, y);
+      }
+    });
+    if (!latin) doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, W, H);
+  }
+  return doc.output('blob');
+}
+
+function text() {
+  const t = $('text').value.replace(/\r/g, '').replace(/\t/g, '    ');
+  if (!t.trim()) { say('Type some text first.'); $('text').focus(); return null; }
+  return t;
+}
+$('pdf').onclick = async () => {
+  const t = text(); if (!t) return;
+  if (!window.jspdf) return say('The PDF library did not load. Check your internet and refresh.');
+  if (t.length > 100000) return say('Too long. Please keep it under 100,000 characters.');
+  $('pdf').disabled = true; say('Making your PDF...');
+  try { await save(makePdf(t, +$('size').value), 'pdf'); }
+  catch (e) { say('Could not make the PDF. Try shorter text.'); }
+  $('pdf').disabled = false;
+};
+$('txt').onclick = () => { const t = text(); if (t) save(new Blob([t], { type: 'text/plain;charset=utf-8' }), 'txt'); };
+$('html').onclick = () => {
+  const t = text(); if (!t) return;
+  const safe = t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  save(new Blob(['<!doctype html><meta charset="utf-8"><title>Document</title><pre style="white-space:pre-wrap;font:' + $('size').value + 'pt Arial,sans-serif">' + safe + '</pre>'], { type: 'text/html' }), 'html');
+};
+let armed = 0;
+$('clear').onclick = () => {
+  if ($('text').value && Date.now() - armed > 4000) { armed = Date.now(); return say('Press Clear text again to delete your text.'); }
+  $('text').value = ''; update(); say('Cleared.');
+};
+</script>
